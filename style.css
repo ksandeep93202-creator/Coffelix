@@ -1,0 +1,86 @@
+*{box-sizing:border-box}
+body{margin:0;background:#d3b38b;color:#382219;font:16px/1.55 Arial,sans-serif}
+header,nav{display:flex;align-items:center;gap:clamp(14px,3vw,50px)}
+header{background:#1b120d;color:white;padding:16px 6%}
+.logo{margin-right:auto;font-size:26px;font-weight:bold}
+a{color:inherit;font-weight:bold}
+header a,.btn{text-decoration:none}
+nav a:hover,header a:focus-visible{color:#edbd8e}
+button,.btn{display:inline-block;background:linear-gradient(110deg,#92532d,#70391a);color:white;border:0;border-radius:8px;font:bold 16px Arial;padding:13px 21px;cursor:pointer}
+button:hover,.btn:hover{filter:brightness(1.12)}
+section{padding:52px 7%;text-align:center}
+h1,h2{font-size:clamp(30px,4vw,46px);line-height:1.12;margin:0 0 18px;letter-spacing:-.035em}
+.hero{background:linear-gradient(90deg,#100803de,transparent),url(hero.png) center/cover;color:white;text-align:left;padding-block:clamp(110px,13vw,210px)}
+.hero h1{font-size:clamp(30px,4.6vw,78px);font-weight:500}
+.hero p,.about p{max-width:53ch;font-size:18px;margin-bottom:30px}
+.dark{background:#261610;color:white}
+.about{display:flex;align-items:center;justify-content:center;text-align:left;gap:9%}
+.about img{width:min(33%,310px);border-radius:50%}
+.about a{color:#efbf91}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));max-width:1190px;gap:24px;margin:32px auto}
+.card,.product,form,dialog{color:#392016;background:#e4c49a;border-radius:16px;box-shadow:0 5px 16px #28120626;padding:22px}
+.card,.product{display:flex;flex-direction:column;align-items:center}
+.grid img{width:100%;height:180px;object-fit:contain;border-radius:14px}
+.grid p,.grid h3{margin:6px 0}
+.textt,.price{font-size:19px;font-weight:bold}
+.price{padding-bottom:12px}
+.grid button{margin-top:auto}
+.auth{background:url(ee.png) left center/23% auto no-repeat,linear-gradient(135deg,#5e4c35,#d1a173,#3d3224);min-height:95vh}
+form,dialog{width:min(440px,100%);margin:auto;background:#fff1df;border:none}
+dialog::backdrop{background:#110903ab}
+label{display:block;text-align:left;font-weight:bold}
+input{display:block;width:100%;padding:12px;margin:4px 0 15px;border:1px solid #886244;border-radius:6px;font-size:16px}
+#close{float:right}
+#items button{padding:7px 12px;margin:5px}
+@media(max-width:740px){
+header{flex-wrap:wrap;padding:12px 4%;font-size:14px}
+.logo{font-size:22px}
+nav{order:1;width:100%;justify-content:space-around}
+header button{padding:10px}
+.hero{background-image:linear-gradient(#10080399,#100803aa),url(hero.png);background-position:70% center}
+.about{flex-direction:column;text-align:center}
+.about img{margin-bottom:24px}
+}
+
+/* Coffelix motion */
+.logo{display:flex;align-items:center;gap:7px}
+.logo svg{width:32px;height:38px;color:#efb888}
+nav a{position:relative}
+nav a::after{content:"";position:absolute;inset:auto 0 -5px;height:2px;background:#efb888;transform:scaleX(0);transform-origin:left}
+nav a:is(:hover,:focus-visible)::after{transform:scaleX(1)}
+.hero{position:relative;isolation:isolate;overflow:hidden;background-color:#21130c}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:inherit;transform-origin:80% 57%}
+.hero .btn::after{content:"→";display:inline-block;margin-left:12px}
+.card,.product{overflow:hidden}
+.grid img{transform-origin:center 65%}
+input:focus{outline:2px solid #a36132;outline-offset:2px}
+@media(max-width:380px){.logo svg{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ .steam{animation:steam 2.6s ease-in-out infinite}
+ .steam:nth-child(2){animation-delay:-.9s}
+ .steam:nth-child(3){animation-delay:-1.7s}
+ .hero::before{animation:brewZoom 13s ease-out both}
+ .hero h1,.hero p,.hero .btn,form,main>section:not(.hero)>h1{animation:rise .72s cubic-bezier(.2,.75,.25,1) backwards}
+ .hero p{animation-delay:.13s}
+ .hero .btn{animation-delay:.26s}
+ .reveal{animation:rise .62s cubic-bezier(.18,.76,.22,1) var(--delay,0ms) backwards}
+ nav a::after,.btn::after,button,.btn,.card,.product,.grid img,.about img{transition:transform .32s ease,box-shadow .32s ease,filter .25s ease}
+ button:active,.btn:active{transform:scale(.95)}
+ dialog[open]{animation:popup .32s cubic-bezier(.2,.85,.32,1.14)}
+ dialog[open]::backdrop{animation:fade .24s ease}
+ #basket.bump{animation:bump .4s ease}
+ @media(hover:hover){
+  .card:hover,.product:hover{transform:translateY(-7px);box-shadow:0 16px 30px #1a090332}
+  .grid>div:hover img{transform:scale(1.07) rotate(-3deg)}
+  .about img:hover{transform:rotate(6deg)}
+  .hero .btn:hover::after{transform:translateX(6px)}
+  .btn:hover,button:hover{box-shadow:0 6px 16px #34160944}
+ }
+}
+@keyframes steam{0%{opacity:0;transform:translateY(2px)}40%{opacity:1}100%{opacity:0;transform:translate(1px,-5px)}}
+@keyframes brewZoom{from{transform:scale(1.09)}to{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes popup{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}}
+@keyframes bump{50%{transform:scale(1.09)}}
